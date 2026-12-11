@@ -1,12 +1,13 @@
 const SENSORS = [
-  { key: 'cpu', label: 'CPU', limitKey: 'cpuTempC', read: (m) => m?.temperatures?.cpuMain },
-  { key: 'gpu', label: 'GPU', limitKey: 'gpuTempC', read: (m) => m?.temperatures?.gpu },
+  { key: 'cpu', label: 'CPU', unit: '°C', limitKey: 'cpuTempC', read: (m) => m?.temperatures?.cpuMain },
+  { key: 'gpu', label: 'GPU', unit: '°C', limitKey: 'gpuTempC', read: (m) => m?.temperatures?.gpu },
+  { key: 'ram', label: 'Memória RAM', unit: '%', limitKey: 'ramPercent', read: (m) => m?.memory?.percentUsed },
 ];
 
 /**
  * ThermalAlertMonitor
- * Dispara um alerta quando CPU ou GPU cruzam o limite configurado.
- * Usa histerese (precisa esfriar `hysteresisC` graus abaixo do limite para rearmar)
+ * Dispara um alerta quando a temperatura de CPU ou GPU ou o uso da RAM cruzam o limite configurado.
+ * Usa histerese (precisa cair `hysteresisC` unidades, °C ou pontos percentuais, abaixo do limite para rearmar)
  * e cooldown entre notificações para não inundar o usuário durante uma sessão longa.
  */
 class ThermalAlertMonitor {
@@ -20,7 +21,7 @@ class ThermalAlertMonitor {
 
   evaluate(metrics) {
     const alerts = this.getSettings().alerts;
-    const thresholds = { cpuTempC: alerts.cpuTempC, gpuTempC: alerts.gpuTempC };
+    const thresholds = { cpuTempC: alerts.cpuTempC, gpuTempC: alerts.gpuTempC, ramPercent: alerts.ramPercent };
     const active = [];
     const fired = [];
     const now = this.now();
@@ -31,10 +32,12 @@ class ThermalAlertMonitor {
       if (typeof temp !== 'number' || !Number.isFinite(temp)) continue;
 
       const limit = thresholds[sensor.limitKey];
+      if (typeof limit !== 'number') continue;
       const st = this.state.get(sensor.key);
 
       if (temp >= limit) {
-        const alert = { sensor: sensor.key, label: sensor.label, temp, limit };
+        // `temp` fica por compatibilidade; `value` e `unit` valem para todos os componentes
+        const alert = { sensor: sensor.key, label: sensor.label, unit: sensor.unit, value: temp, temp, limit };
         active.push(alert);
         if (alerts.enabled && st.armed && now - st.lastFiredAt >= cooldownMs) {
           st.armed = false;

@@ -167,11 +167,19 @@ async function bootstrap() {
   ctx.alertMonitor = new ThermalAlertMonitor({
     getSettings: () => ctx.settingsStore.get(),
     notify: (alert) =>
-      system.notify({
-        title: `PC Sentinel - ${alert.label} acima de ${alert.limit} °C`,
-        body: `${alert.label} atingiu ${alert.temp.toFixed(1)} °C. Verifique a refrigeração ou reduza a carga.`,
-        urgency: 'critical',
-      }),
+      system.notify(
+        alert.sensor === 'ram'
+          ? {
+              title: `PC Sentinel - ${alert.label} acima de ${alert.limit}%`,
+              body: `A memória chegou a ${Math.round(alert.value)}% de uso. Feche programas que não está usando ou use o Modo Boost.`,
+              urgency: 'normal',
+            }
+          : {
+              title: `PC Sentinel - ${alert.label} acima de ${alert.limit} °C`,
+              body: `${alert.label} atingiu ${alert.value.toFixed(1)} °C. Verifique a refrigeração ou reduza a carga.`,
+              urgency: 'critical',
+            },
+      ),
   });
 
   try {

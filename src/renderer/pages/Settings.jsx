@@ -20,6 +20,7 @@ export function Settings({ appInfo, updates, onRelaunchAsAdmin }) {
     setDraft({
       cpuTempC: String(settings.alerts.cpuTempC),
       gpuTempC: String(settings.alerts.gpuTempC),
+      ramPercent: String(settings.alerts.ramPercent ?? 90),
       cooldownMinutes: String(settings.alerts.cooldownMinutes),
       mobilePort: String(settings.mobilePort),
       boostTargets: (settings.boostTargets || []).join('\n'),
@@ -75,9 +76,9 @@ export function Settings({ appInfo, updates, onRelaunchAsAdmin }) {
         />
       </Section>
 
-      <Section title="Alertas de temperatura">
+      <Section title="Alertas">
         <Setting
-          title="Avisar quando esquentar"
+          title="Avisar quando passar do limite"
           description="Notificação do Windows, aviso no app e vibração no celular"
         >
           <Switch checked={saved.alerts.enabled} onChange={(enabled) => save({ alerts: { enabled } })} />
@@ -87,6 +88,9 @@ export function Settings({ appInfo, updates, onRelaunchAsAdmin }) {
         </Setting>
         <Setting title="Limite da placa de vídeo" description="Em °C, entre 50 e 105">
           {numberField('gpuTempC', (v) => ({ alerts: { gpuTempC: v } }))}
+        </Setting>
+        <Setting title="Limite da memória RAM" description="Em % de uso, entre 50 e 99">
+          {numberField('ramPercent', (v) => ({ alerts: { ramPercent: v } }))}
         </Setting>
         <Setting
           title="Intervalo entre avisos"

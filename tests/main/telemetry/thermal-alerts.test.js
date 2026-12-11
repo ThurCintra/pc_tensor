@@ -77,3 +77,52 @@ describe('ThermalAlertMonitor', () => {
     expect(notified).toHaveLength(0);
   });
 });
+
+describe('ThermalAlertMonitor: memória RAM', () => {
+  function createRamMonitor(alerts = {}) {
+    let now = 0;
+    const notified = [];
+    const settings = {
+      alerts: { enabled: true, cpuTempC: 85, gpuTempC: 85, ramPercent: 90, cooldownMinutes: 5, ...alerts },
+    };
+    const monitor = new ThermalAlertMonitor({
+      getSettings: () => settings,
+      notify: (a) => notified.push(a),
+      now: () => now,
+    });
+    const tick = (ramPercent, advanceMs = 1000) => {
+      now += advanceMs;
+      return monitor.evaluate({ temperatures: { cpuMain: 50, gpu: 50 }, memory: { percentUsed: ramPercent } });
+    };
+    return { tick, notified };
+  }
+
+  it('deve avisar uma vez quando o uso passa do limite, em %', () => {
+    const { tick, notified } = createRamMonitor();
+    tick(70);
+    const result = tick(93);
+    tick(95);
+
+    expect(notified).toHaveLength(1);
+    expect(notified[0]).toMatchObject({ sensor: 'ram', unit: '%', value: 93, limit: 90 });
+    expect(result.thresholds.ramPercent).toBe(90);
+  });
+
+  it('deve rearmar só depois de cair 5 pontos abaixo do limite e passado o intervalo', () => {
+    const { tick, notified } = createRamMonitor({ cooldownMinutes: 1 });
+    tick(92);
+    tick(87);
+    tick(91, 60_000);
+    expect(notified).toHaveLength(1);
+
+    tick(84);
+    tick(91, 60_000);
+    expect(notified).toHaveLength(2);
+  });
+
+  it('deve ignorar a RAM sem leitura', () => {
+    const { tick, notified } = createRamMonitor();
+    expect(tick(undefined).active).toEqual([]);
+    expect(notified).toHaveLength(0);
+  });
+});

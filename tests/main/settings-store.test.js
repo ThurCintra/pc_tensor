@@ -78,6 +78,18 @@ describe('sanitizeSettings', () => {
     expect(result.alerts.enabled).toBe(true);
   });
 
+  it('deve usar 90% como limite padrão da RAM e mantê-lo entre 50 e 99', () => {
+    expect(sanitizeSettings({}).alerts.ramPercent).toBe(90);
+    expect(sanitizeSettings({ alerts: { ramPercent: 100 } }).alerts.ramPercent).toBe(99);
+    expect(sanitizeSettings({ alerts: { ramPercent: 10 } }).alerts.ramPercent).toBe(50);
+    // settings.json de versões antigas, sem o campo
+    const legacyBase = {
+      ...DEFAULT_SETTINGS,
+      alerts: { enabled: true, cpuTempC: 80, gpuTempC: 80, cooldownMinutes: 5 },
+    };
+    expect(sanitizeSettings({}, legacyBase).alerts.ramPercent).toBe(90);
+  });
+
   it('deve manter o valor anterior quando o número for inválido', () => {
     const result = sanitizeSettings({ alerts: { cpuTempC: 'quente' } });
     expect(result.alerts.cpuTempC).toBe(DEFAULT_SETTINGS.alerts.cpuTempC);

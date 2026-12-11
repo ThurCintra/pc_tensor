@@ -5,6 +5,12 @@ e as versões seguem o [Versionamento Semântico](https://semver.org/lang/pt-BR/
 
 ## [Não lançado]
 
+### Adicionado
+
+- **Alerta de memória RAM:** notificação do Windows quando o uso da memória passa do limite (90% por padrão,
+  ajustável entre 50% e 99% em *Configurações → Alertas*), com a mesma regra dos alertas de temperatura: avisa uma
+  vez, rearma 5 pontos abaixo do limite e respeita o intervalo entre avisos.
+
 ## [1.5.0] - 2026-11-23
 
 ### Adicionado
