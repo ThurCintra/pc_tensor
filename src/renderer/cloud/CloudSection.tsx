@@ -13,11 +13,15 @@ const STATE_TEXT: Record<CloudStatus['state'], string> = {
 
 const API_URL_KEY = 'pc-sentinel-cloud-url';
 
-function readSavedUrl(): string {
+/** Site oficial do pc_tensor Cloud. Quem hospeda a própria nuvem troca o endereço no campo. */
+export const DEFAULT_CLOUD_URL = 'https://pc-tensor-cloud.vercel.app';
+
+/** Endereço do último vínculo feito neste PC ou, sem nenhum, o site oficial. */
+export function readSavedUrl(): string {
   try {
-    return window.localStorage.getItem(API_URL_KEY) ?? '';
+    return window.localStorage.getItem(API_URL_KEY) || DEFAULT_CLOUD_URL;
   } catch {
-    return '';
+    return DEFAULT_CLOUD_URL;
   }
 }
 
@@ -111,7 +115,8 @@ export function CloudSection() {
           title="Vincular este PC"
           description={
             <>
-              No site, abra <b>Meus Computadores → Adicionar computador</b> e digite aqui o código de 6 dígitos.
+              Entre no site com a sua conta, abra <b>Meus Computadores → Adicionar computador</b> e digite aqui o código
+              de 6 dígitos.
             </>
           }
         >
@@ -119,7 +124,7 @@ export function CloudSection() {
             <input
               className="input grow"
               type="url"
-              placeholder="https://endereço-do-site"
+              placeholder={DEFAULT_CLOUD_URL}
               aria-label="Endereço do site"
               value={apiUrl}
               onChange={(e) => setApiUrl(e.target.value)}

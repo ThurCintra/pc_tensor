@@ -141,8 +141,8 @@ adaptador Redis do Socket.IO e troque a contagem de espectadores por `fetchSocke
 O agente é o serviço nativo do PC Sentinel (`service/PcSentinel.Service`, .NET 10), que já lê os sensores. A parte
 da nuvem fica em `service/PcSentinel.Service/Cloud`:
 
-- **Pareamento:** em *Configurações → pc_tensor Cloud* no app, o usuário informa o endereço do site e o código de
-  6 dígitos (uma vez). Sem o app: `pc-sentinel-service --pair 123456 --cloud-url https://site`. O hardware (CPU,
+- **Pareamento:** em *Configurações → pc_tensor Cloud* no app, o usuário digita o código de 6 dígitos (uma vez); o endereço
+  já vem com o site oficial (`https://pc-tensor-cloud.vercel.app`) e pode ser trocado por uma nuvem própria. Sem o app: `pc-sentinel-service --pair 123456 --cloud-url https://site`. O hardware (CPU,
   GPU, RAM) vai junto para o cadastro. O `DeviceToken` fica em `%APPDATA%\pc-sentinel\cloud.json`, cifrado com o
   DPAPI do Windows (inútil se copiado para outro PC ou outra conta).
 - **Conexão reversa:** o PC conecta de dentro para fora em `<REALTIME_URL>/agent` (informado por

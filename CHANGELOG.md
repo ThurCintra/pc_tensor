@@ -11,6 +11,12 @@ e as versões seguem o [Versionamento Semântico](https://semver.org/lang/pt-BR/
   ajustável entre 50% e 99% em *Configurações → Alertas*), com a mesma regra dos alertas de temperatura: avisa uma
   vez, rearma 5 pontos abaixo do limite e respeita o intervalo entre avisos.
 
+### Alterado
+
+- *Configurações → pc_tensor Cloud* já vem com o endereço do site oficial
+  ([pc-tensor-cloud.vercel.app](https://pc-tensor-cloud.vercel.app)): para vincular o PC, basta o código de 6
+  dígitos. Quem hospeda a própria nuvem continua podendo trocar o endereço.
+
 ## [1.5.0] - 2026-11-23
 
 ### Adicionado
