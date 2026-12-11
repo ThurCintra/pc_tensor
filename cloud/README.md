@@ -16,7 +16,7 @@ PC (agente)  ──wss /agent──►  Servidor de tempo real (Socket.IO)  ◄�
 |---|---|
 | `packages/protocol` | Esquemas zod e tipos compartilhados (mensagens, comandos, status, token de tempo real) |
 | `packages/db` | Schema Prisma, migrações e conexão (PostgreSQL real ou PGlite nos testes) |
-| `apps/web` | Next.js 16: Auth.js, API REST e, nas próximas etapas, as telas |
+| `apps/web` | Next.js 16: Auth.js, API REST e as telas do site |
 | `apps/realtime` | Servidor Socket.IO: autenticação dupla, salas, presença, repasse ao vivo, comandos e travamentos |
 
 ## Rodar localmente

@@ -30,6 +30,10 @@ jobs:
       - name: Lint
         run: npm run lint
 
+      # O release roda `npm run check`, que inclui o tsc: sem este passo, um erro de tipos só aparecia na tag
+      - name: Tipos
+        run: npm run typecheck
+
       - name: Formatação
         run: npm run format:check
 

@@ -68,7 +68,7 @@ rode o terminal como administrador.
 | `npm test` | Testes unitários (Vitest) |
 | `npm run lint` | Análise estática (ESLint) |
 | `npm run format` | Formata o código (Prettier) |
-| `npm run check` | Lint, formatação e testes (o mesmo que o CI roda) |
+| `npm run check` | Lint, tipos, formatação e testes (o mesmo que o CI roda) |
 | `npm run build` | Compila a interface em `dist/` |
 | `npm run build:bridge` | Recompila a ponte de sensores C# (`resources/sensor-bridge/pc-sensor-bridge.exe`) |
 | `npm run dist` | Gera o instalador em `release/PC-Sentinel-Setup.exe` |

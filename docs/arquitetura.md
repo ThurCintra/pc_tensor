@@ -38,7 +38,7 @@ SystemCollector ──► ThermalAlertMonitor ──► Notificação do Windows
 
 `service/PcSentinel.Service` é o backend .NET 10 da nova arquitetura: lê os sensores pelo LibreHardwareMonitorLib,
 calcula derivada térmica, degradação, eficiência do silício, Juiz de Lag e energia, guarda o histórico em SQLite
-(`%APPDATA%pc-sentinel	elemetry.db`) e transmite pelo WebSocket v2 descrito em
+(`%APPDATA%\pc-sentinel\telemetry.db`) e transmite pelo WebSocket v2 descrito em
 [contrato-websocket.md](contrato-websocket.md). Usa o mesmo token de pareamento do app. O processo principal o inicia (`src/main/service-process.js`, com
 `--ParentPid` para ele sair junto com o app) e informa endereço e token à interface pelo IPC `service:endpoint`.
 `npm run build:service` publica o executável com o runtime embutido em `build/service`, que o instalador copia.
@@ -134,7 +134,7 @@ a rede doméstica do usuário.
 
 ## Testes e qualidade
 
-`npm run check` roda ESLint, Prettier e Vitest; é o que o CI (`.github/workflows/ci.yml`) executa no Windows a
+`npm run check` roda ESLint, TypeScript (`tsc`), Prettier e Vitest; é o que o CI (`.github/workflows/ci.yml`) executa no Windows a
 cada push e pull request. A estrutura de `tests/` espelha a de `src/`.
 
 Os testes nunca dependem da máquina: o coletor recebe fontes simuladas (ponte, LHM, métricas nativas,
