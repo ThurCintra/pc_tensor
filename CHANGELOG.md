@@ -10,6 +10,10 @@ e as versões seguem o [Versionamento Semântico](https://semver.org/lang/pt-BR/
 - **Alerta de memória RAM:** notificação do Windows quando o uso da memória passa do limite (90% por padrão,
   ajustável entre 50% e 99% em *Configurações → Alertas*), com a mesma regra dos alertas de temperatura: avisa uma
   vez, rearma 5 pontos abaixo do limite e respeita o intervalo entre avisos.
+- **Alerta de bateria baixa** de mouse, teclado, fone e controle sem fio: aparelhos Bluetooth avisam no limite
+  configurado (20% por padrão, entre 5% e 50%) e controles de Xbox no nível "baixo" do XInput. Avisa uma vez por
+  aparelho e volta a avisar depois de carregar. A consulta roda a cada 5 minutos, em segundo plano. Mouses com
+  receptor USB próprio (Logitech, Razer…) não informam a bateria ao Windows e ficam de fora.
 
 ### Alterado
 

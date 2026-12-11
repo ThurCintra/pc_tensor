@@ -90,6 +90,12 @@ describe('sanitizeSettings', () => {
     expect(sanitizeSettings({}, legacyBase).alerts.ramPercent).toBe(90);
   });
 
+  it('deve usar 20% como limite padrão da bateria e mantê-lo entre 5 e 50', () => {
+    expect(sanitizeSettings({}).alerts.batteryPercent).toBe(20);
+    expect(sanitizeSettings({ alerts: { batteryPercent: 80 } }).alerts.batteryPercent).toBe(50);
+    expect(sanitizeSettings({ alerts: { batteryPercent: 0 } }).alerts.batteryPercent).toBe(5);
+  });
+
   it('deve manter o valor anterior quando o número for inválido', () => {
     const result = sanitizeSettings({ alerts: { cpuTempC: 'quente' } });
     expect(result.alerts.cpuTempC).toBe(DEFAULT_SETTINGS.alerts.cpuTempC);

@@ -26,8 +26,9 @@ Feito com Electron + React. O visual é minimalista e acompanha o tema claro ou 
   segundo plano para liberar memória.
 - **Hardware:** sistema, placa-mãe, processador, placa de vídeo, memória, discos e rede; copiar resumo ou
   exportar em JSON.
-- **Alertas de temperatura:** notificação do Windows, aviso no app e vibração no celular quando CPU ou GPU
-  passam do limite configurado.
+- **Alertas:** notificação do Windows, aviso no app e vibração no celular quando CPU ou GPU passam do limite de
+  temperatura; notificação também quando a memória RAM passa do limite de uso e quando um mouse, fone ou controle
+  sem fio (Bluetooth ou Xbox) fica com a bateria baixa.
 - **Celular:** o mesmo app abre no navegador do celular pelo QR Code, sem instalar nada (pode ser adicionado
   à tela inicial).
 - **Modo compacto:** barra pequena sempre visível com CPU, GPU e RAM.
@@ -105,7 +106,8 @@ liberada no firewall. O instalador e o app rodando como administrador criam a re
 
 Ficam em `%APPDATA%\pc-sentinel\settings.json` e podem ser alteradas na tela **Configurações**:
 
-- limites de temperatura de CPU e GPU (50 a 105 °C) e intervalo mínimo entre avisos;
+- limites de temperatura de CPU e GPU (50 a 105 °C), de uso da RAM (50 a 99%), de bateria dos aparelhos sem fio
+  (5 a 50%) e intervalo mínimo entre avisos;
 - iniciar com o Windows (no app instalado);
 - porta do servidor do celular;
 - lista de apps fechados pelo Modo Boost.

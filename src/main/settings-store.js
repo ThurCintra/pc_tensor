@@ -11,6 +11,7 @@ const DEFAULT_SETTINGS = {
     cpuTempC: 85,
     gpuTempC: 85,
     ramPercent: 90,
+    batteryPercent: 20,
     cooldownMinutes: 5,
   },
   boostTargets: [...DEFAULT_BOOST_TARGETS],
@@ -22,6 +23,7 @@ const DEFAULT_SETTINGS = {
 const LIMITS = {
   tempC: { min: 50, max: 105 },
   ramPercent: { min: 50, max: 99 },
+  batteryPercent: { min: 5, max: 50 },
   cooldownMinutes: { min: 1, max: 120 },
   port: { min: 1024, max: 65530 },
 };
@@ -67,6 +69,11 @@ function sanitizeSettings(input = {}, base = DEFAULT_SETTINGS) {
         alertsIn.ramPercent ?? base.alerts.ramPercent ?? DEFAULT_SETTINGS.alerts.ramPercent,
         LIMITS.ramPercent,
         base.alerts.ramPercent ?? DEFAULT_SETTINGS.alerts.ramPercent,
+      ),
+      batteryPercent: clampNumber(
+        alertsIn.batteryPercent ?? base.alerts.batteryPercent ?? DEFAULT_SETTINGS.alerts.batteryPercent,
+        LIMITS.batteryPercent,
+        base.alerts.batteryPercent ?? DEFAULT_SETTINGS.alerts.batteryPercent,
       ),
       cooldownMinutes: clampNumber(
         alertsIn.cooldownMinutes ?? base.alerts.cooldownMinutes,

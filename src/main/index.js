@@ -5,6 +5,7 @@ const path = require('path');
 const { SystemCollector } = require('./telemetry/collector');
 const { HybridSensorSource, ServiceSensorSource } = require('./telemetry/hybrid-sensors');
 const { ThermalAlertMonitor } = require('./telemetry/thermal-alerts');
+const { DeviceBatteryMonitor } = require('./telemetry/device-battery');
 const { MobileLiveServer } = require('../server/mobile-server');
 const { SettingsStore } = require('./settings-store');
 const { WindowManager } = require('./windows');
@@ -43,6 +44,7 @@ const ctx = {
   collector: null,
   mobileServer: null,
   alertMonitor: null,
+  batteryMonitor: null,
   windows: null,
   tray: null,
   updates: null,
@@ -120,6 +122,7 @@ function startMetricsLoop() {
     try {
       const metrics = await ctx.collector.getMetricsSnapshot();
       metrics.alerts = ctx.alertMonitor.evaluate(metrics);
+      ctx.batteryMonitor?.refresh(); // a cada 5 min, em segundo plano
       ctx.windows.sendMetrics(metrics); // pula a janela minimizada (modo eco)
       ctx.mobileServer.broadcastMetrics(metrics);
     } catch (err) {
@@ -180,6 +183,19 @@ async function bootstrap() {
               urgency: 'critical',
             },
       ),
+  });
+
+  ctx.batteryMonitor = new DeviceBatteryMonitor({
+    getSettings: () => ctx.settingsStore.get(),
+    notify: (device) =>
+      system.notify({
+        title: `PC Sentinel - Bateria baixa: ${device.name}`,
+        body:
+          device.percent !== null
+            ? `${device.name} está com ${device.percent}% de bateria. Coloque para carregar.`
+            : `${device.name} está com a bateria ${device.level === 'empty' ? 'quase acabando' : 'baixa'}. Troque as pilhas ou coloque para carregar.`,
+        urgency: 'normal',
+      }),
   });
 
   try {

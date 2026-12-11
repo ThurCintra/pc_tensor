@@ -21,6 +21,7 @@ export function Settings({ appInfo, updates, onRelaunchAsAdmin }) {
       cpuTempC: String(settings.alerts.cpuTempC),
       gpuTempC: String(settings.alerts.gpuTempC),
       ramPercent: String(settings.alerts.ramPercent ?? 90),
+      batteryPercent: String(settings.alerts.batteryPercent ?? 20),
       cooldownMinutes: String(settings.alerts.cooldownMinutes),
       mobilePort: String(settings.mobilePort),
       boostTargets: (settings.boostTargets || []).join('\n'),
@@ -91,6 +92,12 @@ export function Settings({ appInfo, updates, onRelaunchAsAdmin }) {
         </Setting>
         <Setting title="Limite da memória RAM" description="Em % de uso, entre 50 e 99">
           {numberField('ramPercent', (v) => ({ alerts: { ramPercent: v } }))}
+        </Setting>
+        <Setting
+          title="Bateria baixa de mouse, fone e controle"
+          description="Em %, entre 5 e 50. Vale para aparelhos Bluetooth e controles de Xbox (estes avisam no nível baixo)"
+        >
+          {numberField('batteryPercent', (v) => ({ alerts: { batteryPercent: v } }))}
         </Setting>
         <Setting
           title="Intervalo entre avisos"
