@@ -95,11 +95,19 @@ public sealed class ForegroundProfiler
         if (exe is null) return Profiles.Idle;
         if (rules is not null && rules.TryGet(ProfileRuleStore.Normalize(exe), out string custom)) return custom;
         if (Shell.Contains(exe)) return Profiles.Idle;
+        if (BuiltinProfile(exe) is string builtin) return builtin;
+        double threshold = wasHeavy ? LightGpuLoadPct : HeavyGpuLoadPct;
+        return gpuLoadPct >= threshold ? Profiles.AaaGraphics : Profiles.Idle;
+    }
+
+    /// <summary>Perfil que as listas fixas dão a um executável (sem .exe), ou null se ele não está em nenhuma.</summary>
+    public static string? BuiltinProfile(string? exe)
+    {
+        if (exe is null) return null;
         if (CompetitiveFps.Contains(exe)) return Profiles.CompetitiveFps;
         if (AaaGraphics.Contains(exe)) return Profiles.AaaGraphics;
         if (DevWorkstation.Contains(exe)) return Profiles.DevWorkstation;
-        double threshold = wasHeavy ? LightGpuLoadPct : HeavyGpuLoadPct;
-        return gpuLoadPct >= threshold ? Profiles.AaaGraphics : Profiles.Idle;
+        return null;
     }
 
     /// <summary>Nome do executável (sem .exe) e PID da janela em foco, ou (null, null).</summary>

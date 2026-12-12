@@ -25,6 +25,9 @@ Feito com Electron + React. O visual é minimalista e acompanha o tema claro ou 
 - **Controles:** mídia (tocar/pausar, faixas, volume), plano de energia, Modo Boost, que fecha apps em
   segundo plano para liberar memória, e os programas que abrem com o Windows, com os pesados destacados e um botão
   para desativar os recomendados (só no PC).
+- **Perfis por jogo:** em *Configurações*, os jogos instalados pela Steam e pela Epic com o perfil de cada um
+  (FPS competitivo, jogo gráfico pesado…), que organiza o Pit Wall quando o jogo está em foco. Um clique cria o
+  perfil sugerido, um por um ou todos os que ainda não têm (só no PC).
 - **Hardware:** sistema, placa-mãe, processador, placa de vídeo, memória, discos e rede; copiar resumo ou
   exportar em JSON.
 - **Alertas:** notificação do Windows, aviso no app e vibração no celular quando CPU ou GPU passam do limite de

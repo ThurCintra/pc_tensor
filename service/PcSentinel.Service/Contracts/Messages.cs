@@ -52,6 +52,9 @@ public static class CommandActions
     public const string RemoveProfileRule = "REMOVE_PROFILE_RULE";
     public const string GetProfileRules = "GET_PROFILE_RULES";
 
+    // Jogos instalados pela Steam e pela Epic, para criar o perfil com um clique (só do app no próprio PC)
+    public const string DetectGames = "DETECT_GAMES";
+
     // pc_tensor Cloud: só aceitos de clientes no próprio PC (o app), nunca do celular pela rede
     public const string CloudPair = "CLOUD_PAIR";
     public const string CloudUnpair = "CLOUD_UNPAIR";

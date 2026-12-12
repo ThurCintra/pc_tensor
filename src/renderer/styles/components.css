@@ -405,6 +405,10 @@
   box-shadow: 0 0 0 3px var(--subtle);
 }
 
+.input.auto {
+  width: auto;
+}
+
 .input.grow {
   flex: 2 1 220px;
   width: auto;

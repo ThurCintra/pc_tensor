@@ -3,6 +3,7 @@ import { PageHeader, Section, Setting, Switch, InfoBar, Badge } from '../compone
 import { getTransport } from '../lib/transport';
 import { CloudSection } from '../cloud/CloudSection';
 import { UpdatesSection } from './UpdatesSection';
+import { GameProfilesSection } from './GameProfilesSection';
 
 /**
  * Preferências salvas em %APPDATA%\pc-sentinel\settings.json.
@@ -137,6 +138,12 @@ export function Settings({ appInfo, updates, onRelaunchAsAdmin }) {
           )}
         </Setting>
       </Section>
+
+      {getTransport().capabilities.gameProfiles && (
+        <Section title="Perfis por jogo">
+          <GameProfilesSection />
+        </Section>
+      )}
 
       <Section title="pc_tensor Cloud">
         <CloudSection />

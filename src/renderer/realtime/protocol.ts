@@ -161,6 +161,20 @@ export interface ProfileRule {
   profile: Profile;
 }
 
+/** Jogo instalado pela Steam ou pela Epic (comando DETECT_GAMES). */
+export interface DetectedGame {
+  name: string;
+  store: 'STEAM' | 'EPIC';
+  /** Executável sem ".exe", em minúsculas (o mesmo nome das regras). */
+  exe: string;
+  /** Regra do usuário para o executável. */
+  rule: Profile | null;
+  /** Perfil das listas fixas do serviço. */
+  builtin: Profile | null;
+  /** Perfil oferecido ao criar a regra: a regra, a lista fixa ou AAA_GRAPHICS. */
+  suggested: Profile;
+}
+
 export interface CommandMap {
   PING: [Record<string, never>, { pong: boolean }];
   STUTTER_BUSTER: [Record<string, never>, StutterBusterResult];
@@ -170,6 +184,8 @@ export interface CommandMap {
   SET_PROFILE_RULE: [{ exe: string; profile: Profile }, { rule: ProfileRule; rules: ProfileRule[] }];
   REMOVE_PROFILE_RULE: [{ exe: string }, { rules: ProfileRule[] }];
   GET_PROFILE_RULES: [Record<string, never>, { rules: ProfileRule[] }];
+  /** Jogos da Steam e da Epic (só do app no próprio PC). */
+  DETECT_GAMES: [Record<string, never>, { games: DetectedGame[] }];
   /** pc_tensor Cloud (só do app no próprio PC). */
   CLOUD_PAIR: [{ code: string; apiUrl: string }, CloudStatus];
   CLOUD_UNPAIR: [Record<string, never>, CloudStatus];

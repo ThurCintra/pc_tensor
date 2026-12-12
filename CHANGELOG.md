@@ -19,6 +19,11 @@ e as versões seguem o [Versionamento Semântico](https://semver.org/lang/pt-BR/
   pesar ao ligar o PC aparecem com "Impacto alto" (uma lista do PC Sentinel, não uma medição), e o botão *Desativar
   recomendados* desliga os que estão ativos de uma vez, depois de confirmar. Desativar não desinstala nada e vale
   também no Gerenciador de Tarefas; drivers, antivírus e antitrapaça nunca são recomendados. Só no app do PC.
+- **Perfis por jogo** em *Configurações*: o serviço encontra os jogos instalados pela Steam (todas as bibliotecas) e
+  pela Epic e mostra o perfil que cada um recebe hoje: o seu, o das listas do PC Sentinel ou o automático pela GPU.
+  Um clique cria o perfil com a sugestão (ou outro escolhido na lista), e *Criar perfis para N jogos sem perfil* faz
+  isso de uma vez. Dá para voltar um jogo ao automático e remover perfis de outros executáveis. Antes, as regras de
+  perfil só existiam no contrato do serviço, sem tela. Novo comando `DETECT_GAMES`, aceito só do próprio PC.
 
 ### Alterado
 

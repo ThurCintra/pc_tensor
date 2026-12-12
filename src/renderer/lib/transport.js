@@ -32,6 +32,7 @@ function createDesktopTransport(api) {
       elevation: true,
       updates: true,
       startupApps: true,
+      gameProfiles: true,
     },
     subscribeMetrics: (cb) => api.onMetricsUpdate(cb),
     subscribeSessionReport: (cb) => api.onSessionReport(cb),
@@ -147,6 +148,7 @@ function createWebTransport() {
       elevation: false,
       updates: false,
       startupApps: false,
+      gameProfiles: false,
     },
     hasToken: Boolean(token),
     subscribeMetrics: (cb) => {

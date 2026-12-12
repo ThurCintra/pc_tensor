@@ -27,9 +27,13 @@ public sealed class CommandHandler(
     ILogger<CommandHandler> logger,
     // Resolvido só quando usado: o conector depende do laço de telemetria, que depende do hub, que depende daqui
     Func<CloudConnector?>? cloudAccessor = null,
-    ProfileRuleStore? profileRules = null)
+    ProfileRuleStore? profileRules = null,
+    // Testes trocam a varredura do disco por uma lista pronta
+    Func<IReadOnlyList<InstalledGame>>? gameScanner = null)
 {
     private readonly ProfileRuleStore _profileRules = profileRules ?? new ProfileRuleStore();
+    private readonly Func<IReadOnlyList<InstalledGame>> _scanGames =
+        gameScanner ?? (() => GameLibraryScanner.ForCurrentUser().Scan());
 
     private readonly SemaphoreSlim _stutterBusterGate = new(1, 1);
 
@@ -64,6 +68,9 @@ public sealed class CommandHandler(
                 CommandActions.SetProfileRule => SetProfileRule(command),
                 CommandActions.RemoveProfileRule => RemoveProfileRule(command),
                 CommandActions.GetProfileRules => CommandResult.Success(command.Id, new { rules = _profileRules.All() }),
+                CommandActions.DetectGames when !isLocal =>
+                    CommandResult.Failure(command.Id, "Disponível só no app do próprio PC."),
+                CommandActions.DetectGames => await DetectGamesAsync(command.Id, ct),
                 CommandActions.CloudPair or CommandActions.CloudUnpair or CommandActions.CloudStatus when !isLocal =>
                     CommandResult.Failure(command.Id, "Disponível só no app do próprio PC."),
                 CommandActions.CloudPair or CommandActions.CloudUnpair or CommandActions.CloudStatus when Cloud is null =>
@@ -149,6 +156,31 @@ public sealed class CommandHandler(
         if (!_profileRules.Remove(exe))
             return CommandResult.Failure(command.Id, $"Não há regra para \"{exe}\".");
         return CommandResult.Success(command.Id, new { rules = _profileRules.All() });
+    }
+
+    /// <summary>
+    /// Jogos da Steam e da Epic com o perfil que cada um recebe hoje: a regra do usuário (<c>rule</c>), a das listas
+    /// fixas (<c>builtin</c>) e o sugerido para criar a regra (<c>suggested</c>: a regra, a lista fixa ou AAA).
+    /// </summary>
+    private async Task<CommandResult> DetectGamesAsync(string? id, CancellationToken ct)
+    {
+        var games = await Task.Run(_scanGames, ct);
+        var result = games.Select(g =>
+        {
+            string? rule = _profileRules.TryGet(g.Exe, out string custom) ? custom : null;
+            string? builtin = ForegroundProfiler.BuiltinProfile(g.Exe);
+            return new
+            {
+                g.Name,
+                g.Store,
+                g.Exe,
+                Rule = rule,
+                Builtin = builtin,
+                Suggested = rule ?? builtin ?? Profiles.AaaGraphics,
+            };
+        }).ToList();
+        logger.LogInformation("Jogos encontrados: {Count}", result.Count);
+        return CommandResult.Success(id, new { games = result });
     }
 
     private async Task<CommandResult> CloudPairAsync(ClientCommand command, CancellationToken ct)

@@ -175,6 +175,7 @@ Campos de cada bloco:
 | `SET_PROFILE_RULE` | `{ "exe": "meu_jogo.exe", "profile": "COMPETITIVE_FPS" }` | `{ "rule": { "exe": "meu_jogo", "profile": "COMPETITIVE_FPS" }, "rules": [...] }` |
 | `REMOVE_PROFILE_RULE` | `{ "exe": "meu_jogo.exe" }` | `{ "rules": [...] }` (erro se não havia regra) |
 | `GET_PROFILE_RULES` | `{}` | `{ "rules": [{ "exe": "meu_jogo", "profile": "COMPETITIVE_FPS" }] }` |
+| `DETECT_GAMES` | `{}` | `{ "games": [{ "name": "Counter-Strike 2", "store": "STEAM", "exe": "cs2", "rule": null, "builtin": "COMPETITIVE_FPS", "suggested": "COMPETITIVE_FPS" }] }`. Só do próprio PC |
 | `CLOUD_PAIR` | `{ "code": "123456", "apiUrl": "https://site" }` | Estado da nuvem (abaixo). Só aceito do próprio PC (loopback) |
 | `CLOUD_UNPAIR` | `{}` | Estado da nuvem. Só do próprio PC |
 | `CLOUD_STATUS` | `{}` | `{ "state": "CONNECTED", "apiUrl", "deviceId", "mode": "LIVE", "lastError", "connectedSince" }` |
@@ -183,6 +184,12 @@ Regras de perfil: o usuário classifica qualquer executável (`exe` aceita só o
 completo; é guardado sem `.exe`, em minúsculas). `profile` é um dos perfis do `context.profile`. A regra vence as
 listas fixas e a regra da GPU, fica salva no SQLite e vale a partir do próximo quadro (com os 3 s de estabilidade do
 perfil). Até 200 regras.
+
+`DETECT_GAMES` lista os jogos instalados pela Steam (bibliotecas do `libraryfolders.vdf` e um `appmanifest_*.acf` por
+jogo; o executável é escolhido na pasta do jogo) e pela Epic (manifestos `.item` de `ProgramData`, que trazem o
+executável exato). `rule` é a regra do usuário para o executável, `builtin` o perfil das listas fixas e `suggested` o
+que a interface oferece ao criar a regra: a regra, a lista fixa ou, para um jogo desconhecido, `AAA_GRAPHICS`. Jogo
+ainda baixando (pasta sem `.exe`) fica de fora.
 
 `state` da nuvem: `UNPAIRED`, `CONNECTING`, `CONNECTED`, `OFFLINE` (tentando de novo) ou `UNAUTHORIZED` (PC removido no
 site; precisa parear de novo).
