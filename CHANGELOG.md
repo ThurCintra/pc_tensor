@@ -41,6 +41,10 @@ e as versões seguem o [Versionamento Semântico](https://semver.org/lang/pt-BR/
   - *Teste da placa de vídeo*: 1 minuto de carga pesada em WebGL, acompanhando temperatura e uso. O resultado diz se
     o desempenho caiu (limitação por temperatura ou energia), se a GPU passou do limite de alerta ou se o driver
     reiniciou.
+- **Visão geral personalizável:** cada card abre a página com os detalhes (Processador e Placa de vídeo no Histórico;
+  Memória, Núcleos, Diagnóstico e Processos em Processos; Rede, Armazenamento e Outros sensores em Hardware), pelo
+  clique no card ou pelo título, que também funciona pelo teclado. O botão *Personalizar* escolhe quais cards
+  aparecem; a escolha fica salva em cada aparelho, então PC e celular podem mostrar coisas diferentes.
 
 ### Alterado
 

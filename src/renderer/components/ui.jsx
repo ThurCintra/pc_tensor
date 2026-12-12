@@ -1,4 +1,4 @@
-import { CheckCircle, Info, Warning, X, XCircle } from '@phosphor-icons/react';
+import { CaretRight, CheckCircle, Info, Warning, X, XCircle } from '@phosphor-icons/react';
 import { isNum } from '../lib/format';
 
 /*
@@ -28,18 +28,40 @@ export function Section({ title, children }) {
   );
 }
 
+/** Clique dentro de um controle do card (botão, link, campo) não abre a página do card. */
+const INTERACTIVE = 'button, a, input, select, textarea, label, [role="switch"], [role="radio"]';
+
 /**
  * Card com cabeçalho (ícone, título e ação) e um rodapé opcional que fica sempre no pé,
  * para que medidores e legendas de cards lado a lado fiquem na mesma altura.
+ * Com `onOpen`, o título vira um botão ("Abrir …", acessível pelo teclado) e o clique em qualquer parte do card
+ * também abre, menos nos controles de dentro dele e quando o usuário está selecionando texto.
  */
-export function Card({ title, icon: Icon, action, footer, children, className = '' }) {
+export function Card({ title, icon: Icon, action, footer, children, className = '', onOpen, openLabel }) {
+  const handleClick = (event) => {
+    if (event.target.closest(INTERACTIVE)) return;
+    if (window.getSelection?.()?.toString()) return;
+    onOpen();
+  };
+  const heading = (
+    <>
+      {Icon && <Icon size={16} aria-hidden />}
+      {title}
+    </>
+  );
   return (
-    <section className={`card ${className}`}>
+    <section className={`card ${onOpen ? 'clickable' : ''} ${className}`} onClick={onOpen ? handleClick : undefined}>
       {(title || action) && (
         <div className="card-header">
           <h2 className="card-title">
-            {Icon && <Icon size={16} aria-hidden />}
-            {title}
+            {onOpen ? (
+              <button type="button" className="card-open" onClick={onOpen} aria-label={openLabel}>
+                {heading}
+                <CaretRight size={12} aria-hidden className="card-open-caret" />
+              </button>
+            ) : (
+              heading
+            )}
           </h2>
           {action}
         </div>

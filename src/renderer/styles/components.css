@@ -40,6 +40,44 @@
   flex-shrink: 0;
 }
 
+/* Card que abre a página dele (Visão geral): o título é o botão, o card inteiro responde ao clique */
+.card.clickable {
+  cursor: pointer;
+  transition: border-color var(--duration-fast) var(--ease);
+}
+
+.card.clickable:hover {
+  border-color: var(--border-strong);
+}
+
+.card-open {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.card-open-caret {
+  opacity: 0;
+  transition: opacity var(--duration-fast) var(--ease);
+}
+
+.card.clickable:hover .card-open-caret,
+.card-open:focus-visible .card-open-caret {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .card-open-caret {
+    opacity: 1;
+  }
+}
+
 .card-foot {
   margin-top: auto;
   padding-top: var(--space-5);

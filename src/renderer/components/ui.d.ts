@@ -14,6 +14,9 @@ export function Card(props: {
   footer?: ReactNode;
   className?: string;
   children?: ReactNode;
+  /** Abre a página do card: título vira botão e o card inteiro fica clicável. */
+  onOpen?: () => void;
+  openLabel?: string;
 }): JSX.Element;
 export function Setting(props: {
   title: ReactNode;
