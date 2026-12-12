@@ -9,7 +9,7 @@ const current = vi.hoisted(() => {
     (name) =>
     (...args) =>
       ref.api[name](...args);
-  globalThis.window.sentinelAPI = {
+  window.sentinelAPI = {
     getStartupApps: forward('getStartupApps'),
     setStartupAppEnabled: forward('setStartupAppEnabled'),
     disableRecommendedStartupApps: forward('disableRecommendedStartupApps'),

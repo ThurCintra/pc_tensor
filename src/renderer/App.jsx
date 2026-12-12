@@ -25,6 +25,7 @@ import { Hardware } from './pages/Hardware';
 import { Connection } from './pages/Connection';
 import { Settings } from './pages/Settings';
 import { PitWall } from './pit-wall/PitWall';
+import { GameSessionTracker } from './components/GameSessionTracker';
 
 const PAGES = [
   { id: 'overview', label: 'Visão geral', short: 'Início', icon: SquaresFour },
@@ -73,7 +74,8 @@ function NavItem({ page, active, onClick }) {
 
 export default function App() {
   const transport = getTransport();
-  const { metrics, history, status, sessionReport, dismissSessionReport } = useTelemetry();
+  const { metrics, history, longHistory, status, sessionReport, dismissSessionReport } = useTelemetry();
+  const [gameSessions, setGameSessions] = useState([]);
   const [page, setPage] = useState(readStoredPage);
   const [miniMode, setMiniMode] = useState(false);
   const [appInfo, setAppInfo] = useState(null);
@@ -127,6 +129,7 @@ export default function App() {
 
   return (
     <div className="app">
+      <GameSessionTracker sessions={gameSessions} onChange={setGameSessions} />
       <nav className="sidebar" aria-label="Navegação principal">
         <div className="brand">
           <Logo size={22} className="brand-mark" />
@@ -183,7 +186,9 @@ export default function App() {
         )}
 
         {currentPage === 'overview' && <Overview {...pageProps} />}
-        {currentPage === 'history' && <History {...pageProps} lastReport={sessionReport} />}
+        {currentPage === 'history' && (
+          <History {...pageProps} longHistory={longHistory} gameSessions={gameSessions} lastReport={sessionReport} />
+        )}
         {currentPage === 'processes' && <Processes {...pageProps} />}
         {currentPage === 'controls' && <Controls {...pageProps} />}
         {currentPage === 'hardware' && <Hardware {...pageProps} />}

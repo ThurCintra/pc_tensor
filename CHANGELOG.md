@@ -24,6 +24,14 @@ e as versões seguem o [Versionamento Semântico](https://semver.org/lang/pt-BR/
   Um clique cria o perfil com a sugestão (ou outro escolhido na lista), e *Criar perfis para N jogos sem perfil* faz
   isso de uma vez. Dá para voltar um jogo ao automático e remover perfis de outros executáveis. Antes, as regras de
   perfil só existiam no contrato do serviço, sem tela. Novo comando `DETECT_GAMES`, aceito só do próprio PC.
+- **Histórico** com períodos de 1, 6 e 24 horas, além de 5 e 15 minutos. Até 1 hora o gráfico usa todas as leituras;
+  acima disso, médias de 30 segundos, e o resumo continua mostrando o mínimo e o máximo reais. As leituras ficam
+  guardadas enquanto o app está aberto, até 24 horas.
+- **Jogos marcados no gráfico:** quando um jogo fica em primeiro plano (perfil FPS competitivo ou jogo pesado), o
+  Histórico pinta o período com o nome do jogo e uma linha no início, e o card *Jogos no intervalo* lista quando cada
+  um começou e terminou.
+- **Exportar CSV** no Histórico: as leituras do intervalo na tela, com o jogo em primeiro plano em cada uma, no
+  formato que o Excel em português abre direto (";" entre colunas e vírgula decimal).
 
 ### Alterado
 

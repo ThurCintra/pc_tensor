@@ -1,9 +1,7 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { getTransport } from '../lib/transport';
 import { isNum } from '../lib/format';
-
-// ~18 minutos de amostras com o loop de 1,2 s do processo principal
-const MAX_HISTORY = 900;
+import { MAX_BUCKETS, MAX_FULL_SAMPLES, addToBucket, appendCapped } from '../lib/history';
 
 function toSample(m) {
   return {
@@ -18,10 +16,14 @@ function toSample(m) {
 /**
  * Estado ao vivo da telemetria: último snapshot, histórico da sessão, picos reais,
  * status da conexão e o último relatório de sessão térmica.
+ * O histórico tem duas camadas: `history`, com todas as leituras da última hora, e `longHistory`, com médias de
+ * 30 s (mais mínimo e máximo) das últimas 24 h.
  */
 export function useTelemetry() {
   const [metrics, setMetrics] = useState(null);
   const [history, setHistory] = useState([]);
+  const [longHistory, setLongHistory] = useState([]);
+  const bucketRef = useRef(null);
   const [status, setStatus] = useState('connecting');
   const [sessionReport, setSessionReport] = useState(null);
 
@@ -30,11 +32,11 @@ export function useTelemetry() {
 
     const unsubMetrics = transport.subscribeMetrics((data) => {
       setMetrics(data);
-      setHistory((prev) => {
-        const next = prev.length >= MAX_HISTORY ? prev.slice(prev.length - MAX_HISTORY + 1) : prev.slice();
-        next.push(toSample(data));
-        return next;
-      });
+      const sample = toSample(data);
+      setHistory((prev) => appendCapped(prev, sample, MAX_FULL_SAMPLES));
+      const { bucket, closed } = addToBucket(bucketRef.current, sample);
+      bucketRef.current = bucket;
+      if (closed) setLongHistory((prev) => appendCapped(prev, closed, MAX_BUCKETS));
     });
     const unsubReport = transport.subscribeSessionReport(setSessionReport);
     const unsubStatus = transport.subscribeStatus(setStatus);
@@ -49,6 +51,7 @@ export function useTelemetry() {
   return {
     metrics,
     history,
+    longHistory,
     status,
     sessionReport,
     dismissSessionReport: () => setSessionReport(null),

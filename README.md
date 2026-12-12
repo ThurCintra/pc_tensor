@@ -19,8 +19,9 @@ Feito com Electron + React. O visual é minimalista e acompanha o tema claro ou 
 
 - **Visão geral:** temperatura e uso de CPU e GPU, memória, latência de rede, uso por núcleo, ocupação e
   velocidade dos discos, outros sensores (placa-mãe, SSD, ventoinha) e diagnóstico de gargalo.
-- **Histórico:** gráficos de temperatura e uso dos últimos 2, 5 ou 15 minutos, com mínimo, média e máximo,
-  e o resumo da última sessão de carga (jogo, renderização).
+- **Histórico:** gráficos de temperatura e uso de 5 minutos a 24 horas (enquanto o app está aberto), com mínimo,
+  média e máximo, os jogos marcados no gráfico quando ficaram em primeiro plano, exportação em CSV e o resumo da
+  última sessão de carga (jogo, renderização).
 - **Processos:** os programas que mais consomem, com opção de encerrar (processos do Windows são protegidos).
 - **Controles:** mídia (tocar/pausar, faixas, volume), plano de energia, Modo Boost, que fecha apps em
   segundo plano para liberar memória, e os programas que abrem com o Windows, com os pesados destacados e um botão

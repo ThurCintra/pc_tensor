@@ -63,6 +63,11 @@ module.exports = [
       parserOptions: { ecmaFeatures: { jsx: true } },
     },
   },
+  // Testes de interface rodam no happy-dom (document, window…)
+  {
+    files: ['tests/renderer/**/*.{js,jsx}'],
+    languageOptions: { globals: { ...globals.browser, ...globals.node, ...globals.vitest } },
+  },
 
   {
     rules: { 'no-empty': ['error', { allowEmptyCatch: true }] },
