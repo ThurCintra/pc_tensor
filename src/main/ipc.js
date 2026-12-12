@@ -1,7 +1,10 @@
 const { app, ipcMain, shell } = require('electron');
 const { releaseNotesUrl } = require('./updater');
 const { ProcessIconCache } = require('./process-icons');
+const path = require('path');
 const { StartupAppsManager } = require('./startup-apps');
+const { DiskHealthReader } = require('./disk-health');
+const { MemoryTester } = require('./memory-test');
 
 const SENSOR_DRIVER_URL = 'https://pawnio.eu';
 
@@ -88,6 +91,24 @@ function registerIpcHandlers(ctx, actions) {
     startupResult(async () => ({ apps: await startupApps.setEnabled(id, enabled) })),
   );
   ipcMain.handle('startup:disable-recommended', () => startupResult(() => startupApps.disableRecommended()));
+
+  // Diagnóstico (Hardware): saúde dos discos e teste de memória, só no app do PC
+  const diskHealth = new DiskHealthReader();
+  const memoryTester = new MemoryTester();
+  ipcMain.handle('diagnostics:disk-health', () => startupResult(() => diskHealth.read()));
+  ipcMain.handle('diagnostics:memory-test', (event) =>
+    startupResult(async () => ({
+      result: await memoryTester.start((progress) => {
+        if (!event.sender.isDestroyed()) event.sender.send('diagnostics:memory-progress', progress);
+      }),
+    })),
+  );
+  ipcMain.handle('diagnostics:memory-test-cancel', () => ({ ok: memoryTester.cancel() }));
+  // Diagnóstico de Memória do Windows: o próprio Windows pede administrador e oferece reiniciar agora ou depois
+  ipcMain.handle('diagnostics:windows-memory-diagnostic', async () => {
+    const error = await shell.openPath(path.join(process.env.SystemRoot || 'C:\\Windows', 'System32', 'mdsched.exe'));
+    return error ? { ok: false, error: 'Não foi possível abrir o Diagnóstico de Memória do Windows.' } : { ok: true };
+  });
 }
 
 module.exports = { registerIpcHandlers };

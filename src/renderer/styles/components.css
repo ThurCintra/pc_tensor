@@ -642,3 +642,13 @@ textarea.input {
     flex-wrap: wrap;
   }
 }
+
+/* ---------- Diagnóstico ---------- */
+
+.gpu-stress-canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-sm);
+  background: #000;
+}

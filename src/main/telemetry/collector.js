@@ -228,6 +228,7 @@ class SystemCollector extends EventEmitter {
         sensorDriverMissing,
       },
       cpu: { ...cpuMetrics, model: cpuName, brand: cpuName },
+      gpu: { loadPercent: gpuLoad },
       memory: memMetrics,
       swap,
       disks: this.cachedDisks,

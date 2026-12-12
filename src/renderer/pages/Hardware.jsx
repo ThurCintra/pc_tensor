@@ -17,6 +17,7 @@ import {
 import { PageHeader, Card, Rows, Row, InfoBar, EmptyState } from '../components/ui';
 import { getTransport } from '../lib/transport';
 import { formatBytes, formatMHz, formatUptime, text, maskMac, isNum, DASH } from '../lib/format';
+import { Diagnostics } from './Diagnostics';
 
 // navigator.clipboard exige contexto seguro (https/localhost); no celular via http usa o fallback
 async function copyText(value) {
@@ -50,7 +51,7 @@ function toSummary(info) {
   return lines.join('\n');
 }
 
-export function Hardware() {
+export function Hardware({ metrics }) {
   const [info, setInfo] = useState(null);
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -224,6 +225,8 @@ export function Hardware() {
           </Card>
         </div>
       )}
+
+      {getTransport().capabilities.diagnostics && <Diagnostics metrics={metrics} />}
     </div>
   );
 }

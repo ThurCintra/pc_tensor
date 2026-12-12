@@ -30,7 +30,8 @@ Feito com Electron + React. O visual é minimalista e acompanha o tema claro ou 
   (FPS competitivo, jogo gráfico pesado…), que organiza o Pit Wall quando o jogo está em foco. Um clique cria o
   perfil sugerido, um por um ou todos os que ainda não têm (só no PC).
 - **Hardware:** sistema, placa-mãe, processador, placa de vídeo, memória, discos e rede; copiar resumo ou
-  exportar em JSON.
+  exportar em JSON. No PC, a seção *Diagnóstico* mostra a saúde dos discos (SMART pelo Windows) e tem testes
+  rápidos de memória e da placa de vídeo.
 - **Alertas:** notificação do Windows, aviso no app e vibração no celular quando CPU ou GPU passam do limite de
   temperatura; notificação também quando a memória RAM passa do limite de uso e quando um mouse, fone ou controle
   sem fio (Bluetooth ou Xbox) fica com a bateria baixa.

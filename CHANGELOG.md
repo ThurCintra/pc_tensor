@@ -32,6 +32,15 @@ e as versões seguem o [Versionamento Semântico](https://semver.org/lang/pt-BR/
   um começou e terminou.
 - **Exportar CSV** no Histórico: as leituras do intervalo na tela, com o jogo em primeiro plano em cada uma, no
   formato que o Excel em português abre direto (";" entre colunas e vírgula decimal).
+- **Diagnóstico** em *Hardware* (só no app do PC):
+  - *Saúde dos discos*: estado de cada disco pelo Windows (SMART) e, com o app aberto como administrador, desgaste
+    do SSD, temperatura, horas ligado e erros sem correção, com aviso quando algo preocupa.
+  - *Teste de memória*: grava e confere padrões em parte da memória livre (3 passadas, alguns segundos) e mede a
+    velocidade de escrita. Um botão abre o Diagnóstico de Memória do Windows, que testa a memória inteira ao
+    reiniciar.
+  - *Teste da placa de vídeo*: 1 minuto de carga pesada em WebGL, acompanhando temperatura e uso. O resultado diz se
+    o desempenho caiu (limitação por temperatura ou energia), se a GPU passou do limite de alerta ou se o driver
+    reiniciou.
 
 ### Alterado
 

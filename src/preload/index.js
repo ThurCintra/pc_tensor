@@ -22,6 +22,13 @@ contextBridge.exposeInMainWorld('sentinelAPI', {
   setStartupAppEnabled: (id, enabled) => ipcRenderer.invoke('startup:set-enabled', id, enabled),
   disableRecommendedStartupApps: () => ipcRenderer.invoke('startup:disable-recommended'),
 
+  // Diagnóstico: saúde dos discos e teste de memória
+  getDiskHealth: () => ipcRenderer.invoke('diagnostics:disk-health'),
+  runMemoryTest: () => ipcRenderer.invoke('diagnostics:memory-test'),
+  cancelMemoryTest: () => ipcRenderer.invoke('diagnostics:memory-test-cancel'),
+  openWindowsMemoryDiagnostic: () => ipcRenderer.invoke('diagnostics:windows-memory-diagnostic'),
+  onMemoryTestProgress: (callback) => subscribe('diagnostics:memory-progress', callback),
+
   // Servidor do celular
   getMobileServerInfo: () => ipcRenderer.invoke('mobile-server:get-info'),
   toggleMobileServer: (start) => ipcRenderer.invoke('mobile-server:toggle', start),
