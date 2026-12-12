@@ -17,6 +17,11 @@ contextBridge.exposeInMainWorld('sentinelAPI', {
   executeAction: (action, params = {}) => ipcRenderer.invoke('action:execute', { action, ...params }),
   getProcessIcon: (pid) => ipcRenderer.invoke('process:icon', pid),
 
+  // Programas que abrem com o Windows (aba Inicializar do Gerenciador de Tarefas)
+  getStartupApps: () => ipcRenderer.invoke('startup:list'),
+  setStartupAppEnabled: (id, enabled) => ipcRenderer.invoke('startup:set-enabled', id, enabled),
+  disableRecommendedStartupApps: () => ipcRenderer.invoke('startup:disable-recommended'),
+
   // Servidor do celular
   getMobileServerInfo: () => ipcRenderer.invoke('mobile-server:get-info'),
   toggleMobileServer: (start) => ipcRenderer.invoke('mobile-server:toggle', start),

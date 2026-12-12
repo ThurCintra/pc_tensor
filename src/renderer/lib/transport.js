@@ -25,7 +25,14 @@ function safeStorage(action, value) {
 function createDesktopTransport(api) {
   return {
     mode: 'desktop',
-    capabilities: { settings: true, connection: true, miniWidget: true, elevation: true, updates: true },
+    capabilities: {
+      settings: true,
+      connection: true,
+      miniWidget: true,
+      elevation: true,
+      updates: true,
+      startupApps: true,
+    },
     subscribeMetrics: (cb) => api.onMetricsUpdate(cb),
     subscribeSessionReport: (cb) => api.onSessionReport(cb),
     subscribeStatus: (cb) => {
@@ -35,6 +42,9 @@ function createDesktopTransport(api) {
     getHardwareInfo: (force) => api.getHardwareInfo(force),
     executeAction: (action, params) => api.executeAction(action, params),
     getProcessIcon: (pid) => api.getProcessIcon(pid),
+    getStartupApps: () => api.getStartupApps(),
+    setStartupAppEnabled: (id, enabled) => api.setStartupAppEnabled(id, enabled),
+    disableRecommendedStartupApps: () => api.disableRecommendedStartupApps(),
     getServerInfo: () => api.getMobileServerInfo(),
     toggleServer: (start) => api.toggleMobileServer(start),
     revokeToken: () => api.revokeMobileToken(),
@@ -130,7 +140,14 @@ function createWebTransport() {
 
   return {
     mode: 'web',
-    capabilities: { settings: false, connection: false, miniWidget: false, elevation: false, updates: false },
+    capabilities: {
+      settings: false,
+      connection: false,
+      miniWidget: false,
+      elevation: false,
+      updates: false,
+      startupApps: false,
+    },
     hasToken: Boolean(token),
     subscribeMetrics: (cb) => {
       metricsListeners.add(cb);

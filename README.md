@@ -22,8 +22,9 @@ Feito com Electron + React. O visual é minimalista e acompanha o tema claro ou 
 - **Histórico:** gráficos de temperatura e uso dos últimos 2, 5 ou 15 minutos, com mínimo, média e máximo,
   e o resumo da última sessão de carga (jogo, renderização).
 - **Processos:** os programas que mais consomem, com opção de encerrar (processos do Windows são protegidos).
-- **Controles:** mídia (tocar/pausar, faixas, volume), plano de energia e Modo Boost, que fecha apps em
-  segundo plano para liberar memória.
+- **Controles:** mídia (tocar/pausar, faixas, volume), plano de energia, Modo Boost, que fecha apps em
+  segundo plano para liberar memória, e os programas que abrem com o Windows, com os pesados destacados e um botão
+  para desativar os recomendados (só no PC).
 - **Hardware:** sistema, placa-mãe, processador, placa de vídeo, memória, discos e rede; copiar resumo ou
   exportar em JSON.
 - **Alertas:** notificação do Windows, aviso no app e vibração no celular quando CPU ou GPU passam do limite de

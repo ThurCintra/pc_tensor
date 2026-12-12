@@ -14,6 +14,11 @@ e as versões seguem o [Versionamento Semântico](https://semver.org/lang/pt-BR/
   configurado (20% por padrão, entre 5% e 50%) e controles de Xbox no nível "baixo" do XInput. Avisa uma vez por
   aparelho e volta a avisar depois de carregar. A consulta roda a cada 5 minutos, em segundo plano. Mouses com
   receptor USB próprio (Logitech, Razer…) não informam a bateria ao Windows e ficam de fora.
+- **Inicialização com o Windows** em *Controles*: os mesmos programas da aba Inicializar do Gerenciador de Tarefas,
+  com interruptor para ativar ou desativar cada um. Launchers de jogos, chat, música e outros apps conhecidos por
+  pesar ao ligar o PC aparecem com "Impacto alto" (uma lista do PC Sentinel, não uma medição), e o botão *Desativar
+  recomendados* desliga os que estão ativos de uma vez, depois de confirmar. Desativar não desinstala nada e vale
+  também no Gerenciador de Tarefas; drivers, antivírus e antitrapaça nunca são recomendados. Só no app do PC.
 
 ### Alterado
 

@@ -11,6 +11,8 @@ import {
 } from '@phosphor-icons/react';
 import { PageHeader, Card, InfoBar } from '../components/ui';
 import { useAction } from '../hooks/useAction';
+import { getTransport } from '../lib/transport';
+import { StartupAppsCard } from './StartupAppsCard';
 
 const POWER_PLANS = [
   { id: 'SAVER', label: 'Economia de energia' },
@@ -30,6 +32,7 @@ const MEDIA = [
 
 export function Controls() {
   const { run, busy, result, clearResult } = useAction();
+  const canManageStartup = Boolean(getTransport().capabilities.startupApps);
 
   return (
     <div className="page">
@@ -94,6 +97,8 @@ export function Controls() {
           </div>
         </div>
       </Card>
+
+      {canManageStartup && <StartupAppsCard />}
     </div>
   );
 }

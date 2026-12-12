@@ -56,10 +56,11 @@ module.exports = [
 
   // Testes (Vitest com require de módulos CommonJS)
   {
-    files: ['tests/**/*.{js,ts,tsx}'],
+    files: ['tests/**/*.{js,jsx,ts,tsx}'],
     languageOptions: {
       sourceType: 'module',
       globals: { ...globals.node, ...globals.vitest },
+      parserOptions: { ecmaFeatures: { jsx: true } },
     },
   },
 

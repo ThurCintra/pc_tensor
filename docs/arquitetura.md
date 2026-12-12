@@ -31,6 +31,8 @@ SystemCollector ──► ThermalAlertMonitor ──► Notificação do Windows
 | Histórico | `src/main/telemetry/thermal-history.js` | Agregados diários e relatórios de sessão em `%APPDATA%\pc-sentinel` |
 | Servidor mobile | `src/server/mobile-server.js` | API REST, WebSocket, QR Code, firewall |
 | Ações remotas | `src/server/action-router.js` | Encerrar processo, plano de energia, Boost, mídia |
+| Inicialização | `src/main/startup-apps.js` | Programas que abrem com o Windows; ativa e desativa por `StartupApproved`, como o Gerenciador de Tarefas (só IPC, não passa pelo celular) |
+| Bateria | `src/main/telemetry/device-battery.js` | Bateria de aparelhos Bluetooth e controles XInput a cada 5 min, com alerta de bateria baixa |
 | Interface | `src/renderer/` | React + Vite; a mesma build roda na janela e no celular |
 | Transporte | `src/renderer/lib/transport.js` | IPC no desktop; WebSocket (telemetria) e REST (hardware, ações) no celular |
 

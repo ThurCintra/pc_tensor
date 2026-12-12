@@ -1,6 +1,7 @@
 const { app, ipcMain, shell } = require('electron');
 const { releaseNotesUrl } = require('./updater');
 const { ProcessIconCache } = require('./process-icons');
+const { StartupAppsManager } = require('./startup-apps');
 
 const SENSOR_DRIVER_URL = 'https://pawnio.eu';
 
@@ -71,6 +72,22 @@ function registerIpcHandlers(ctx, actions) {
     getFileIcon: (exePath) => app.getFileIcon(exePath, { size: 'normal' }),
   });
   ipcMain.handle('process:icon', (_event, pid) => processIcons.get(pid));
+
+  // Programas da inicialização: só pelo app do PC (não passa pelo servidor do celular). Erros voltam como
+  // { ok: false, error } para a tela mostrar a mensagem em português, sem o prefixo do Electron.
+  const startupApps = new StartupAppsManager();
+  const startupResult = async (work) => {
+    try {
+      return { ok: true, ...(await work()) };
+    } catch (err) {
+      return { ok: false, error: err.message };
+    }
+  };
+  ipcMain.handle('startup:list', () => startupResult(async () => ({ apps: await startupApps.list() })));
+  ipcMain.handle('startup:set-enabled', (_event, id, enabled) =>
+    startupResult(async () => ({ apps: await startupApps.setEnabled(id, enabled) })),
+  );
+  ipcMain.handle('startup:disable-recommended', () => startupResult(() => startupApps.disableRecommended()));
 }
 
 module.exports = { registerIpcHandlers };
