@@ -39,6 +39,9 @@ Feito com Electron + React. O visual é minimalista e acompanha o tema claro ou 
 - **Celular:** o mesmo app abre no navegador do celular pelo QR Code, sem instalar nada (pode ser adicionado
   à tela inicial).
 - **Modo compacto:** barra pequena sempre visível com CPU, GPU e RAM.
+- **pc_tensor Cloud:** em *Configurações → pc_tensor Cloud*, um código de 6 dígitos vincula o PC a uma conta no
+  painel web ([pc-tensor-cloud.vercel.app](https://pc-tensor-cloud.vercel.app)), que acompanha vários computadores em
+  tempo real, de qualquer rede, sem abrir portas no roteador. O código do painel fica em [`cloud/`](cloud/README.md).
 
 Sem sensor disponível, o app mostra "Sem sensor" em vez de estimar valores.
 
@@ -137,6 +140,7 @@ src/
 ├── renderer/                 Interface React (mesma para desktop e celular)
 └── server/                   Servidor do celular (API, WebSocket, ações remotas)
 service/                      Serviço nativo .NET 10 (nova arquitetura, ver docs/contrato-websocket.md)
+cloud/                        Painel web pc_tensor Cloud (Next.js, Socket.IO e PostgreSQL), ver cloud/README.md
 native/sensor-bridge/         Código C# da ponte de sensores
 resources/sensor-bridge/      Ponte compilada e DLLs do LibreHardwareMonitor
 scripts/                      Scripts de build
